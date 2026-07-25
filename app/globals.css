@@ -1,0 +1,295 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* LOCAL FONTS FROM /fonts/ DIRECTORY */
+@font-face {
+  font-family: 'FrauncesBlack';
+  src: url('/fonts/Fraunces_72pt-Black.ttf') format('truetype');
+  font-weight: 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'FrauncesThin';
+  src: url('/fonts/Fraunces_72pt-Thin.ttf') format('truetype');
+  font-weight: 100;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'FrauncesSoftBold';
+  src: url('/fonts/Fraunces_72pt_Soft-Bold.ttf') format('truetype');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'FrauncesSoftLight';
+  src: url('/fonts/Fraunces_72pt_Soft-Light.ttf') format('truetype');
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'FrauncesSoftRegular';
+  src: url('/fonts/Fraunces_72pt_Soft-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'FrauncesSoftSemiBold';
+  src: url('/fonts/Fraunces_72pt_Soft-SemiBold.ttf') format('truetype');
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* UTILITY CLASSES & ALIASES */
+.font-fraunces-black, .fonts-fraunces-black {
+  font-family: 'FrauncesBlack', serif;
+}
+
+.font-fraunces-thin, .fonts-fraunces-thin {
+  font-family: 'FrauncesThin', serif;
+}
+
+.font-fraunces-bold, .fonts-fraunces-bold, .font-fraunces-soft-bold, .fonts-fraunces-soft-bold {
+  font-family: 'FrauncesSoftBold', serif;
+}
+
+.font-fraunces-light, .fonts-fraunces-light, .font-fraunces-soft-light, .fonts-fraunces-soft-light {
+  font-family: 'FrauncesSoftLight', serif;
+}
+
+.font-fraunces-regular, .fonts-fraunces-regular, .font-fraunces-soft-regular, .fonts-fraunces-soft-regular {
+  font-family: 'FrauncesSoftRegular', serif;
+}
+
+.font-fraunces-semibold, .fonts-fraunces-semibold, .font-fraunces-soft-semibold, .fonts-fraunces-soft-semibold {
+  font-family: 'FrauncesSoftSemiBold', serif;
+}
+
+.fr {
+  font-family: 'FrauncesSoftBold', 'FrauncesSoftRegular', serif;
+}
+
+:root {
+  --bg: #F4F3EF;
+  --bg2: #FBFAF7;
+  --forest: #1E3D2F;
+  --forest-deep: #12261C;
+  --panel: #FFFFFF;
+  --panel2: #EFEDE7;
+  --line: #E4E2DB;
+  --gold: #1E3D2F;
+  --gold-hi: #12261C;
+  --gold-soft: rgba(30, 61, 47, 0.10);
+  --on-accent: #FFFFFF;
+  --cream: #FBFAF7;
+  --text: #1C1E1B;
+  --sage: #5F635A;
+  --muted: #9A9D94;
+  --red: #BF4A2E;
+  --green: #3C7D56;
+  --dot: rgba(30, 61, 47, 0.07);
+  --header-bg: rgba(244, 243, 239, 0.82);
+  --curtain-bg: #1E3D2F;
+}
+
+.theme-dark {
+  --bg: #101310;
+  --bg2: #171B16;
+  --forest: #2E6B4F;
+  --forest-deep: #12261C;
+  --panel: rgba(255, 255, 255, 0.05);
+  --panel2: rgba(255, 255, 255, 0.085);
+  --line: rgba(255, 255, 255, 0.11);
+  --gold: #3E8A63;
+  --gold-hi: #4E9E77;
+  --gold-soft: rgba(62, 138, 99, 0.16);
+  --on-accent: #FFFFFF;
+  --cream: #F0EDE2;
+  --text: #E9E9E5;
+  --sage: #A0A39C;
+  --muted: #6C6F68;
+  --red: #E8896F;
+  --green: #7FC79B;
+  --dot: rgba(255, 255, 255, 0.05);
+  --header-bg: rgba(21, 23, 27, 0.8);
+  --curtain-bg: #12261C;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Inter', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+::selection {
+  background: var(--gold);
+  color: var(--on-accent);
+}
+
+::-webkit-scrollbar {
+  width: 9px;
+  height: 9px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(240, 237, 226, 0.14);
+  border-radius: 20px;
+  border: 2px solid var(--bg);
+}
+
+a {
+  color: var(--gold);
+  text-decoration: none;
+}
+
+a:hover {
+  color: var(--gold-hi);
+}
+
+input, button {
+  font-family: inherit;
+}
+
+input::placeholder {
+  color: var(--muted);
+}
+
+:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+
+.rev {
+  display: inline-block;
+  overflow: hidden;
+  padding: 0 .04em .14em;
+  margin-bottom: -.14em;
+  vertical-align: bottom;
+}
+
+.rev > span {
+  display: inline-block;
+  animation: wordUp .8s cubic-bezier(.16, 1, .3, 1) both;
+}
+
+@keyframes wordUp {
+  from { transform: translateY(116%); }
+  to { transform: translateY(0); }
+}
+
+@keyframes riseIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes popIn {
+  0% { opacity: 0; transform: scale(.9); }
+  62% { transform: scale(1.03); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+@keyframes cardIn {
+  0% { opacity: 0; transform: translateY(26px) scale(.96); }
+  70% { transform: translateY(-3px); }
+  100% { opacity: 1; transform: none; }
+}
+
+@keyframes stepIn {
+  from { opacity: 0; transform: translateX(60px) scale(.98); filter: blur(6px); }
+  to { opacity: 1; transform: none; filter: blur(0); }
+}
+
+@keyframes stepInB {
+  from { opacity: 0; transform: translateX(-60px) scale(.98); filter: blur(6px); }
+  to { opacity: 1; transform: none; filter: blur(0); }
+}
+
+@keyframes sInL {
+  from { opacity: 0; transform: translateX(-26px); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes sInR {
+  from { opacity: 0; transform: translateX(26px); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes chipPop {
+  0% { opacity: 0; transform: scale(.6) translateY(8px); }
+  62% { transform: scale(1.1); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+@keyframes drawSpiral {
+  from { stroke-dashoffset: 520; }
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes spinSlow {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes growW {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+@keyframes orb {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  33% { transform: translate(40px, -30px) scale(1.15); }
+  66% { transform: translate(-24px, 26px) scale(.9); }
+}
+
+@keyframes pulseRing {
+  0% { box-shadow: 0 0 0 0 rgba(46, 107, 79, .5); }
+  70% { box-shadow: 0 0 0 12px rgba(46, 107, 79, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(46, 107, 79, 0); }
+}
+
+@keyframes ticker {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: .001ms !important;
+    transition-duration: .001ms !important;
+  }
+}
